@@ -352,6 +352,21 @@ for (const entry of sitemapEntries) {
 }
 
 const redirects = fs.readFileSync(path.join(root, "_redirects"), "utf8");
+for (const loc of sitemapUrls) {
+  const canonicalPath = new URL(loc).pathname;
+  if (canonicalPath === "/" || !canonicalPath.endsWith(".html")) continue;
+
+  const extensionlessPath = canonicalPath.slice(0, -".html".length);
+  for (const sourcePath of [extensionlessPath, `${extensionlessPath}/`]) {
+    const escapedSource = sourcePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const escapedTarget = canonicalPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(
+      redirects,
+      new RegExp(`^${escapedSource}\\s+${escapedTarget}\\s+301!$`, "m"),
+      `La variante sans extension doit rediriger vers l’URL canonique : ${sourcePath}`,
+    );
+  }
+}
 assert.match(
   redirects,
   /https:\/\/champagnechristellephlipaux\.netlify\.app\/\*\s+https:\/\/www\.champagne-christelle-phlipaux\.com\/:splat\s+301!/,

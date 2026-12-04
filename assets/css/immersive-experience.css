@@ -3355,6 +3355,15 @@ footer .footer-trust span {
     bottom: max(10px, env(safe-area-inset-bottom));
   }
 
+  body.page-home.immersive-site:has(#cookie-banner)
+    .hero--home
+    .hero-inner {
+    padding-bottom: max(
+      148px,
+      calc(132px + env(safe-area-inset-bottom))
+    );
+  }
+
   #cookie-banner .cookie-card {
     padding: 14px;
     border-radius: 6px;

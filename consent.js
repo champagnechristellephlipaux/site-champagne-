@@ -1,6 +1,7 @@
 (function () {
   const AGE_KEY = "ccp_age_verified_v1";
-  const COOKIE_KEY = "ccp_cookie_consent_v1"; // "accepted" | "refused"
+  const COOKIE_KEY = "ccp_cookie_consent_v2"; // "accepted" | "refused"
+  const LEGACY_COOKIE_KEY = "ccp_cookie_consent_v1";
   const MIN_AGE = 18;
   const AUDIENCE_MEASUREMENT_ENABLED = true;
   const ANALYTICS_DOMAIN = "www.champagne-christelle-phlipaux.com";
@@ -28,7 +29,7 @@
   }
 
   function analyticsAccepted() {
-    return storageValue(COOKIE_KEY) !== "refused";
+    return storageValue(COOKIE_KEY) === "accepted";
   }
 
   function analyticsProps(props) {
@@ -211,9 +212,11 @@
       loadAnalytics();
       return;
     }
-    if (v === "refused") return;
-
-    loadAnalytics();
+    if (
+      v === "refused" ||
+      (v === null && storageValue(LEGACY_COOKIE_KEY) === "refused")
+    )
+      return;
 
     const banner = el(
       "div",
@@ -228,11 +231,11 @@
           el("div", { class: "cookie-row" }, [
             el("div", { class: "cookie-text" }, [
               el("div", { class: "cookie-title" }, [
-                "Mesure d’audience active",
+                "Mesure d’audience facultative",
               ]),
               el("p", {
                 class: "cookie-desc",
-                html: 'Une mesure sobre, sans publicité ni suivi commercial, nous aide à améliorer le site. Vous pouvez la désactiver à tout moment. <a href="politique-confidentialite.html">Confidentialité</a>.',
+                html: 'Avec votre accord, Plausible nous aide à améliorer le site. <a href="politique-confidentialite.html#mesure-audience">Confidentialité</a>.',
               }),
             ]),
             el("div", { class: "cookie-actions" }, [
@@ -240,16 +243,15 @@
                 "button",
                 {
                   type: "button",
-                  class: "btn primary",
+                  class: "btn secondary",
                   onclick: () => {
                     setStorageValue(COOKIE_KEY, "accepted");
-                    banner.classList.remove("is-open");
-                    banner.style.display = "none";
+                    banner.remove();
                     if (typeof window.ccpEnableOptionalCookies === "function")
                       window.ccpEnableOptionalCookies();
                   },
                 },
-                ["Continuer"],
+                ["Accepter"],
               ),
               el(
                 "button",
@@ -258,11 +260,10 @@
                   class: "btn secondary",
                   onclick: () => {
                     setStorageValue(COOKIE_KEY, "refused");
-                    banner.classList.remove("is-open");
-                    banner.style.display = "none";
+                    banner.remove();
                   },
                 },
-                ["Désactiver"],
+                ["Refuser"],
               ),
             ]),
           ]),
@@ -312,6 +313,15 @@
 
   function init() {
     bindAnalyticsSignals();
+    const disableAnalytics = document.querySelector("[data-disable-analytics]");
+    disableAnalytics?.addEventListener("click", () => {
+      setStorageValue(COOKIE_KEY, "refused");
+      window.location.reload();
+    });
+    if (disableAnalytics && storageValue(COOKIE_KEY) === "refused") {
+      disableAnalytics.disabled = true;
+      disableAnalytics.textContent = "Mesure d’audience désactivée";
+    }
     try {
       ensureAgeGate();
     } catch (e) {

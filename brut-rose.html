@@ -72,7 +72,6 @@
       rel="preload"
       type="image/webp"
     />
-    <link as="image" href="/assets/rose.webp" rel="preload" type="image/webp" />
     <link
       as="font"
       crossorigin="anonymous"
@@ -177,6 +176,7 @@
             },
             "seller": {
               "@type": "Organization",
+              "@id": "https://www.champagne-christelle-phlipaux.com/#organization",
               "name": "Champagne Christelle Phlipaux"
             }
           }
@@ -237,7 +237,7 @@
         }
       ]
     </script>
-    <script defer="" src="consent.js?v=20260923a"></script>
+    <script defer="" src="consent.js?v=20261204a"></script>
     <script defer="" src="ui.js?v=20260917a"></script>
     <script defer="" src="reviews.js?v=20260701b"></script>
   </head>
@@ -364,9 +364,8 @@
                     alt="Bouteille de Champagne Brut Rosé"
                     class="cuvee-bottle"
                     decoding="async"
-                    fetchpriority="high"
                     height="2048"
-                    loading="eager"
+                    loading="lazy"
                     src="assets/rose.webp"
                     width="1365"
                 /></picture>

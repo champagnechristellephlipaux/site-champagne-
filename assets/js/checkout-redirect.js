@@ -20,7 +20,9 @@ function formatCount(count) {
   return `${count} ${count > 1 ? "articles" : "article"}`;
 }
 
-function shippingNote(shipping) {
+function shippingNote(shipping, hasItems) {
+  if (!hasItems) return "Ajoutez une cuvée pour calculer la livraison.";
+
   const hasOnlyDiscovery =
     shipping.discoveryBoxes === 1 &&
     shipping.bottles75 === 3 &&
@@ -51,13 +53,18 @@ function renderCartSummary(items) {
   setText("[data-checkout-subtotal]", formatEuro(totals.subtotal));
   setText(
     "[data-checkout-shipping]",
-    shipping.shippingTotal === 0
-      ? "Offerte"
-      : formatEuro(shipping.shippingTotal),
+    !items.length
+      ? "—"
+      : shipping.shippingTotal === 0
+        ? "Offerte"
+        : formatEuro(shipping.shippingTotal),
   );
   setText("[data-checkout-total]", formatEuro(total));
   setText("[data-stripe-total]", formatEuro(total));
-  setText("[data-checkout-shipping-note]", shippingNote(shipping));
+  setText(
+    "[data-checkout-shipping-note]",
+    shippingNote(shipping, items.length > 0),
+  );
 
   if (!root) return;
   root.replaceChildren(

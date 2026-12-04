@@ -172,6 +172,7 @@
             },
             "seller": {
               "@type": "Organization",
+              "@id": "https://www.champagne-christelle-phlipaux.com/#organization",
               "name": "Champagne Christelle Phlipaux"
             }
           }
@@ -232,7 +233,7 @@
         }
       ]
     </script>
-    <script defer src="consent.js?v=20260923a"></script>
+    <script defer src="consent.js?v=20261204a"></script>
     <script defer src="ui.js?v=20260917a"></script>
     <script defer src="offers.js?v=20261012a" type="module"></script>
   </head>
@@ -300,12 +301,17 @@
             commandé seul en France métropolitaine.
           </p>
           <div class="hero-cta">
-            <a class="btn primary" href="boutique.html#coffret-decouverte"
-              >Commander le coffret</a
+            <button
+              class="btn primary"
+              data-offer-add="trio-decouverte"
+              type="button"
             >
+              Ajouter le coffret au panier
+            </button>
           </div>
           <div class="home-discovery-facts" role="list">
             <span role="listitem">Disponible · 3 × 75 cl · 12 % vol.</span>
+            <span role="listitem">Envoi direct au destinataire possible</span>
           </div>
         </div>
       </section>
