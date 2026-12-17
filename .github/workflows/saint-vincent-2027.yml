@@ -88,6 +88,9 @@ jobs:
           RELEASE_DATE: ${{ steps.date.outputs.date }}
           SIMULATION: ${{ steps.date.outputs.test }}
         run: |
+          if [[ "$SIMULATION" == true && "$RELEASE_DATE" == 2027-01-25 && ! -f saint-vincent-vignerons-cote-des-bar.html ]]; then
+            python3 ../calendrier/.github/saint-vincent-2027/site.py preparer 2027-01-04
+          fi
           python3 ../calendrier/.github/saint-vincent-2027/site.py preparer "$RELEASE_DATE"
           npm ci --no-audit --no-fund --ignore-scripts
           if [[ "$SIMULATION" == true ]]; then
