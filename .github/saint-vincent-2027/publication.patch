@@ -1,0 +1,506 @@
+diff --git a/_redirects b/_redirects
+index 7296455..bc67c24 100644
+--- a/_redirects
++++ b/_redirects
+@@ -59,6 +59,8 @@ https://elegant-melomakarona-6f213a.netlify.app/* https://www.champagne-christel
+ /combien-bouteilles-champagne-reception/ /combien-bouteilles-champagne-reception.html 301!
+ /taille-vigne-hiver-channes /taille-vigne-hiver-channes.html 301!
+ /taille-vigne-hiver-channes/ /taille-vigne-hiver-channes.html 301!
++/saint-vincent-vignerons-cote-des-bar /saint-vincent-vignerons-cote-des-bar.html 301!
++/saint-vincent-vignerons-cote-des-bar/ /saint-vincent-vignerons-cote-des-bar.html 301!
+ /servir-conserver-champagne /servir-conserver-champagne.html 301!
+ /servir-conserver-champagne/ /servir-conserver-champagne.html 301!
+ /blog-creation /blog-creation.html 301!
+diff --git a/cadeaux.html b/cadeaux.html
+index 79f3a7e..4667ac7 100644
+--- a/cadeaux.html
++++ b/cadeaux.html
+@@ -255,7 +255,6 @@
+           </div>
+         </div>
+       </section>
+-      <!-- Le 4 janvier 2027, remplacer le titre saisonnier et conserver les prix livrés. -->
+       <section
+         class="section section--flush-top"
+         id="fetes-fin-annee"
+@@ -265,7 +264,7 @@
+           <div class="editorial-grid">
+             <article class="card pad editorial-card reveal">
+               <h2 class="h2" id="cadeau-fetes-title">
+-                Un coffret de Champagne à offrir pour les fêtes
++                Le coffret découverte à offrir
+               </h2>
+               <p class="p">Trois bouteilles de 75 cl, une de chaque cuvée.</p>
+               <div>
+diff --git a/journal.html b/journal.html
+index a69af91..1b9fa84 100644
+--- a/journal.html
++++ b/journal.html
+@@ -124,7 +124,7 @@
+           },
+           "mainEntity": {
+             "@type": "ItemList",
+-            "numberOfItems": 6,
++            "numberOfItems": 7,
+             "itemListElement": [
+               {
+                 "@type": "ListItem",
+@@ -161,6 +161,12 @@
+                 "position": 6,
+                 "name": "Que se passe-t-il dans les vignes en hiver ?",
+                 "url": "https://www.champagne-christelle-phlipaux.com/taille-vigne-hiver-channes.html"
++              },
++              {
++                "@type": "ListItem",
++                "position": 7,
++                "name": "La Saint-Vincent des vignerons en Côte des Bar",
++                "url": "https://www.champagne-christelle-phlipaux.com/saint-vincent-vignerons-cote-des-bar.html"
+               }
+             ]
+           }
+@@ -303,6 +309,17 @@
+                 >Comprendre la taille hivernale</a
+               >
+             </article>
++            <article class="editorial-card reveal">
++              <div class="badge">Traditions de la vigne</div>
++              <h3 class="h3">La Saint-Vincent des vignerons en Côte des Bar</h3>
++              <p class="p">
++                D’où vient la fête des vignerons et comment se déroule-t-elle
++                dans les villages de la Côte des Bar ?
++              </p>
++              <a class="btn" href="saint-vincent-vignerons-cote-des-bar.html"
++                >Comprendre la Saint-Vincent</a
++              >
++            </article>
+             <article class="editorial-card reveal">
+               <div class="badge">Cépages et assemblage</div>
+               <h3 class="h3">La composition du Champagne</h3>
+diff --git a/saint-vincent-vignerons-cote-des-bar.html b/saint-vincent-vignerons-cote-des-bar.html
+new file mode 100644
+index 0000000..4d0498d
+--- /dev/null
++++ b/saint-vincent-vignerons-cote-des-bar.html
+@@ -0,0 +1,389 @@
++<!doctype html>
++
++<html lang="fr">
++  <head>
++    <meta charset="utf-8" />
++    <meta content="width=device-width,initial-scale=1" name="viewport" />
++    <meta content="#f3eee6" name="theme-color" />
++    <meta content="telephone=no" name="format-detection" />
++    <meta content="Champagne Christelle Phlipaux" name="author" />
++    <link
++      href="/assets/logo-search.png"
++      rel="icon"
++      sizes="512x512"
++      type="image/png"
++    />
++    <link href="/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png" />
++    <link href="/favicon-48x48.png" rel="icon" sizes="48x48" type="image/png" />
++    <link href="/favicon.ico" rel="shortcut icon" sizes="any" />
++    <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
++    <link href="/site.webmanifest" rel="manifest" />
++    <title>
++      Saint-Vincent des vignerons en Côte des Bar | Christelle Phlipaux
++    </title>
++    <meta
++      content="Pourquoi les vignerons fêtent-ils la Saint-Vincent le 22 janvier ? Découvrez cette tradition champenoise et les repères pour préparer une visite en Côte des Bar."
++      name="description"
++    />
++    <link
++      href="https://www.champagne-christelle-phlipaux.com/saint-vincent-vignerons-cote-des-bar.html"
++      rel="canonical"
++    />
++    <meta content="index,follow" name="robots" />
++    <meta content="article" property="og:type" />
++    <meta content="Champagne Christelle Phlipaux" property="og:site_name" />
++    <meta content="fr_FR" property="og:locale" />
++    <meta
++      content="Saint-Vincent des vignerons en Côte des Bar | Christelle Phlipaux"
++      property="og:title"
++    />
++    <meta
++      content="Pourquoi les vignerons fêtent-ils la Saint-Vincent le 22 janvier ? Découvrez cette tradition champenoise et les repères pour préparer une visite en Côte des Bar."
++      property="og:description"
++    />
++    <meta
++      content="https://www.champagne-christelle-phlipaux.com/saint-vincent-vignerons-cote-des-bar.html"
++      property="og:url"
++    />
++    <meta
++      content="https://www.champagne-christelle-phlipaux.com/assets/vignoble-channes.jpg"
++      property="og:image"
++    />
++    <meta
++      content="Rangs de vigne à Channes, dans la Côte des Bar"
++      property="og:image:alt"
++    />
++    <meta content="summary_large_image" name="twitter:card" />
++    <meta
++      content="Saint-Vincent des vignerons en Côte des Bar | Christelle Phlipaux"
++      name="twitter:title"
++    />
++    <meta
++      content="Pourquoi les vignerons fêtent-ils la Saint-Vincent le 22 janvier ? Découvrez cette tradition champenoise et les repères pour préparer une visite en Côte des Bar."
++      name="twitter:description"
++    />
++    <meta
++      content="https://www.champagne-christelle-phlipaux.com/assets/vignoble-channes.jpg"
++      name="twitter:image"
++    />
++    <meta
++      content="Rangs de vigne à Channes, dans la Côte des Bar"
++      name="twitter:image:alt"
++    />
++    <link
++      as="font"
++      crossorigin="anonymous"
++      href="assets/fonts/cormorant-garamond-latin.woff2"
++      rel="preload"
++      type="font/woff2"
++    />
++    <link
++      as="font"
++      crossorigin="anonymous"
++      href="assets/fonts/manrope-latin.woff2"
++      rel="preload"
++      type="font/woff2"
++    />
++    <link href="style.css?v=20261030e" rel="stylesheet" />
++    <link
++      href="assets/css/editorial-redesign.css?v=20261122a"
++      rel="stylesheet"
++    />
++    <link
++      href="assets/css/immersive-experience.css?v=20261030d"
++      rel="stylesheet"
++    />
++    <script id="ld-org" type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": ["Organization", "Winery"],
++        "@id": "https://www.champagne-christelle-phlipaux.com/#organization",
++        "name": "Champagne Christelle Phlipaux",
++        "legalName": "CHRISTELLE BOURDICAUD",
++        "vatID": "FR25539870253",
++        "url": "https://www.champagne-christelle-phlipaux.com/",
++        "logo": "https://www.champagne-christelle-phlipaux.com/assets/logo-search.png",
++        "image": "https://www.champagne-christelle-phlipaux.com/assets/vignoble-channes.jpg",
++        "telephone": "+33 6 82 20 34 30",
++        "email": "champagne.christelle.phlipaux@gmail.com",
++        "address": {
++          "@type": "PostalAddress",
++          "streetAddress": "4 rue de Villiers",
++          "postalCode": "10340",
++          "addressLocality": "Channes",
++          "addressCountry": "FR"
++        },
++        "areaServed": "FR",
++        "sameAs": [
++          "https://www.instagram.com/champagne.c.phlipaux/",
++          "https://www.facebook.com/Christelle.Phlipaux/"
++        ]
++      }
++    </script>
++    <script id="ld-breadcrumb-saint-vincent" type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "BreadcrumbList",
++        "itemListElement": [
++          {
++            "@type": "ListItem",
++            "position": 1,
++            "name": "Accueil",
++            "item": "https://www.champagne-christelle-phlipaux.com/"
++          },
++          {
++            "@type": "ListItem",
++            "position": 2,
++            "name": "Journal",
++            "item": "https://www.champagne-christelle-phlipaux.com/journal.html"
++          },
++          {
++            "@type": "ListItem",
++            "position": 3,
++            "name": "La Saint-Vincent des vignerons en Côte des Bar",
++            "item": "https://www.champagne-christelle-phlipaux.com/saint-vincent-vignerons-cote-des-bar.html"
++          }
++        ]
++      }
++    </script>
++    <script id="ld-article-saint-vincent" type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "Article",
++        "headline": "La Saint-Vincent des vignerons en Côte des Bar",
++        "description": "Pourquoi les vignerons fêtent-ils la Saint-Vincent le 22 janvier ? Découvrez cette tradition champenoise et les repères pour préparer une visite en Côte des Bar.",
++        "image": [
++          "https://www.champagne-christelle-phlipaux.com/assets/vignoble-channes.jpg"
++        ],
++        "datePublished": "2027-01-04",
++        "dateModified": "2027-01-04",
++        "mainEntityOfPage": {
++          "@type": "WebPage",
++          "@id": "https://www.champagne-christelle-phlipaux.com/saint-vincent-vignerons-cote-des-bar.html"
++        },
++        "author": {
++          "@type": "Organization",
++          "name": "Champagne Christelle Phlipaux",
++          "url": "https://www.champagne-christelle-phlipaux.com/maison.html"
++        },
++        "publisher": {
++          "@id": "https://www.champagne-christelle-phlipaux.com/#organization"
++        }
++      }
++    </script>
++    <script defer="" src="consent.js?v=20261204a"></script>
++    <script defer src="ui.js?v=20260917a"></script>
++  </head>
++  <body>
++    <header>
++      <div class="container nav">
++        <a class="brand" href="/">
++          <picture
++            ><source srcset="assets/logo-trans.webp" type="image/webp" />
++            <img
++              alt="Logo Champagne Christelle Phlipaux"
++              class="brand-logo"
++              decoding="async"
++              height="204"
++              loading="eager"
++              src="assets/logo-trans.png"
++              width="242"
++          /></picture>
++          <div class="brand-text">
++            <div class="brand-title">
++              <span class="brand-champagne">Champagne</span>
++              <span class="brand-name">Christelle Phlipaux</span>
++            </div>
++            <div class="brand-sub">Channes — Côte des Bar</div>
++          </div>
++        </a>
++        <nav aria-label="Navigation principale" class="menu">
++          <a href="cuvees.html">Cuvées</a>
++          <a href="maison.html">Maison</a>
++          <a href="depositaires.html">Dépositaires</a>
++          <a href="cadeaux.html">Offrir</a>
++          <a href="/#contact">Contact</a>
++          <a class="btn primary" href="boutique.html">Boutique</a>
++        </nav>
++      </div>
++    </header>
++    <main id="contenu">
++      <section class="page-hero">
++        <picture>
++          <source srcset="assets/vignoble-channes.webp" type="image/webp" />
++          <img
++            alt="Rangs de vigne à Channes, dans la Côte des Bar"
++            class="page-hero-media"
++            decoding="async"
++            fetchpriority="high"
++            height="1080"
++            loading="eager"
++            src="assets/vignoble-channes.jpg"
++            width="1920"
++          />
++        </picture>
++        <div class="page-hero-overlay"></div>
++        <div class="container page-hero-inner">
++          <div class="kicker">Le Journal · Traditions de la vigne</div>
++          <h1 class="h1 page-hero-title">
++            La Saint-Vincent des vignerons en Côte des Bar
++          </h1>
++          <p class="page-hero-sub">
++            Pourquoi les vignerons célèbrent-ils Saint-Vincent en janvier ?
++          </p>
++        </div>
++      </section>
++      <section class="section">
++        <div class="container">
++          <article class="prose reveal">
++            <p class="small article-meta">
++              Champagne Christelle Phlipaux · Publié le
++              <time datetime="2027-01-04">4 janvier 2027</time>
++            </p>
++            <p class="editorial-lead">
++              Chaque année en janvier, les vignerons champenois célèbrent la
++              Saint-Vincent. Cette tradition se situe entre la vendange passée
++              et les travaux qui préparent la reprise de la vigne.
++            </p>
++
++            <h2 class="h2">
++              Pourquoi les vignerons célèbrent-ils Saint-Vincent ?
++            </h2>
++            <p class="p">
++              Saint Vincent est le saint patron des vignerons. Sa fête figure au
++              calendrier le 22 janvier. En Champagne, les vignerons se
++              réunissent à cette occasion pour rendre grâce pour la récolte
++              précédente et placer sous sa protection le travail de l’année qui
++              commence.
++            </p>
++
++            <div class="divider"></div>
++            <h2 class="h2">Comment préparer une visite en Côte des Bar ?</h2>
++            <p class="p">
++              Chaque village fixe son programme. Un défilé et une cérémonie
++              peuvent se tenir à des endroits différents. Consultez le programme
++              de la commune ou de l’organisateur pour connaître la date, les
++              lieux de rendez-vous et les modalités d’accès.
++            </p>
++
++            <aside
++              class="notice"
++              id="saint-vincent-riceys-2027"
++              aria-labelledby="saint-vincent-riceys-title"
++            >
++              <h3 class="h3" id="saint-vincent-riceys-title">
++                Aux Riceys le 23 janvier 2027
++              </h3>
++              <p class="p">
++                Les Vignerons des Riceys annoncent leur Saint-Vincent le samedi
++                23 janvier 2027. Le programme prévoit un défilé au départ de
++                l’église de Riceys Bas, suivi d’une cérémonie. Retrouvez les
++                horaires et les modalités de réservation dans le
++                <a
++                  href="https://www.vignerons-les-riceys.com/saint-vincent-les-riceys/"
++                  >programme des Vignerons des Riceys</a
++                >.
++              </p>
++            </aside>
++
++            <div class="divider"></div>
++            <h2 class="h2">Prolonger la découverte autour de Channes</h2>
++            <p class="p">
++              Le Journal explique ce que les vignerons observent quand les ceps
++              sont sans feuilles et
++              <a href="taille-vigne-hiver-channes.html"
++                >comment la taille et le liage préparent le printemps</a
++              >. À Channes, la Maison reçoit sur rendez-vous, selon ses
++              disponibilités.
++            </p>
++
++            <div class="notice">
++              <strong>Sources</strong>
++              <a
++                href="https://www.champagne.fr/fr/visiter-la-champagne/vivre-la-champagne/les-saisons-en-champagne"
++                >Les saisons en Champagne</a
++              >, Comité Champagne, et
++              <a
++                href="https://www.tourisme-cotedesbar.com/champagne/les-evenements-champagne/"
++                >les événements champenois en Côte des Bar</a
++              >, Office de tourisme.
++            </div>
++
++            <div class="hero-cta u-mt-5">
++              <a class="btn" href="journal.html">Retour au Journal</a>
++              <a class="btn secondary" href="visites-degustations.html"
++                >Préparer une visite à Channes</a
++              >
++            </div>
++          </article>
++        </div>
++      </section>
++    </main>
++    <footer>
++      <div class="container footer-grid">
++        <div>
++          <a class="brand brand--compact" href="/">
++            <picture
++              ><source srcset="assets/logo-trans.webp" type="image/webp" />
++              <img
++                alt="Logo Champagne Christelle Phlipaux"
++                class="brand-logo"
++                decoding="async"
++                height="204"
++                loading="lazy"
++                src="assets/logo-trans.png"
++                width="242"
++            /></picture>
++            <div class="brand-text">
++              <div class="brand-title">
++                <span class="brand-champagne">Champagne</span>
++                <span class="brand-name">Christelle Phlipaux</span>
++              </div>
++              <div class="brand-sub">Channes — Côte des Bar</div>
++            </div>
++          </a>
++          <div class="small">
++            Une maison familiale à Channes, trois cuvées et une vente directe
++            depuis la propriété.
++          </div>
++        </div>
++        <div>
++          <div class="footer-heading">Navigation</div>
++          <div><a href="cuvees.html">Nos Cuvées</a></div>
++          <div><a href="maison.html">La maison</a></div>
++          <div><a href="cadeaux.html">Offrir</a></div>
++          <div><a href="boutique.html">Boutique</a></div>
++        </div>
++        <div>
++          <div class="footer-heading">Infos utiles</div>
++          <div><a href="visites-degustations.html">Visiter la maison</a></div>
++          <div>
++            <a href="livraison-paiement.html">Livraison &amp; paiement</a>
++          </div>
++          <div><a href="avis-clients.html">Avis &amp; retours</a></div>
++          <div><a href="depositaires.html">Dépositaires</a></div>
++          <div><a href="/#contact">Contact</a></div>
++          <div>
++            <a href="mailto:champagne.christelle.phlipaux@gmail.com"
++              >champagne.christelle.phlipaux@gmail.com</a
++            >
++          </div>
++          <div><a href="tel:+33682203430">+33 6 82 20 34 30</a></div>
++          <div>4 rue de Villiers, 10340 Channes</div>
++        </div>
++      </div>
++      <div class="container footer-meta">
++        <div class="small footer-links">
++          <a href="mentions-legales.html">Mentions légales</a> •
++          <a href="cgv.html">CGV</a> •
++          <a href="retractation.html">Rétractation</a> •
++          <a href="politique-confidentialite.html">Confidentialité</a>
++        </div>
++        <div class="small footer-alcool">
++          La vente d’alcool est interdite aux mineurs de moins de 18 ans. L’abus
++          d’alcool est dangereux pour la santé, à consommer avec modération.
++        </div>
++      </div>
++    </footer>
++  </body>
++</html>
+diff --git a/sitemap.xml b/sitemap.xml
+index 5bd9ead..88d5b2e 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -34,7 +34,7 @@
+   </url>
+   <url>
+     <loc>https://www.champagne-christelle-phlipaux.com/cadeaux.html</loc>
+-    <lastmod>2026-12-04</lastmod>
++    <lastmod>2027-01-04</lastmod>
+   </url>
+   <url>
+     <loc>https://www.champagne-christelle-phlipaux.com/coffret-decouverte-champagne.html</loc>
+@@ -74,7 +74,7 @@
+   </url>
+   <url>
+     <loc>https://www.champagne-christelle-phlipaux.com/journal.html</loc>
+-    <lastmod>2026-12-11</lastmod>
++    <lastmod>2027-01-04</lastmod>
+   </url>
+   <url>
+     <loc>https://www.champagne-christelle-phlipaux.com/combien-bouteilles-champagne-reception.html</loc>
+@@ -84,6 +84,10 @@
+     <loc>https://www.champagne-christelle-phlipaux.com/taille-vigne-hiver-channes.html</loc>
+     <lastmod>2026-12-11</lastmod>
+   </url>
++  <url>
++    <loc>https://www.champagne-christelle-phlipaux.com/saint-vincent-vignerons-cote-des-bar.html</loc>
++    <lastmod>2027-01-04</lastmod>
++  </url>
+   <url>
+     <loc>https://www.champagne-christelle-phlipaux.com/blog-creation.html</loc>
+     <lastmod>2026-12-11</lastmod>

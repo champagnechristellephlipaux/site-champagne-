@@ -1,0 +1,135 @@
+name: Saint-Vincent de janvier 2027
+
+on:
+  schedule:
+    # January is on CET. The 5th and 26th provide a second attempt.
+    - cron: "7 9 4,5,25,26 1 *"
+  workflow_dispatch:
+    inputs:
+      date_test:
+        description: "Date à simuler sans mise en ligne"
+        type: choice
+        default: "2027-01-04"
+        options:
+          - "2027-01-04"
+          - "2027-01-25"
+      reprendre_publication:
+        description: "Relancer la mise en ligne à la date réelle de Paris"
+        type: boolean
+        default: false
+
+concurrency:
+  group: saint-vincent-2027
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PRODUCTION_BRANCH: codex/mise-a-jour-site
+
+jobs:
+  calendrier:
+    if: github.repository == 'champagnechristellephlipaux/site-champagne-' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - name: Déterminer la date de publication
+        id: date
+        env:
+          DATE_TEST: ${{ inputs.date_test }}
+          RETRY_PUBLICATION: ${{ inputs.reprendre_publication }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$RETRY_PUBLICATION" != true ]]; then
+            echo "date=$DATE_TEST" >> "$GITHUB_OUTPUT"
+            echo "test=true" >> "$GITHUB_OUTPUT"
+          else
+            release_date=$(TZ=Europe/Paris date +%F)
+            if [[ "$release_date" =~ ^2027-01-(0[4-9]|[12][0-9]|3[01])$ ]]; then
+              echo "date=$release_date" >> "$GITHUB_OUTPUT"
+            else
+              echo "La fenêtre de publication de janvier 2027 est fermée."
+            fi
+          fi
+
+      - name: Récupérer le calendrier approuvé
+        if: steps.date.outputs.date != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: calendrier
+          persist-credentials: false
+
+      - name: Récupérer la branche suivie par Netlify
+        if: steps.date.outputs.date != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: codex/mise-a-jour-site
+          path: production
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configurer Node.js
+        if: steps.date.outputs.date != ''
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Préparer et contrôler le site
+        if: steps.date.outputs.date != ''
+        working-directory: production
+        env:
+          RELEASE_DATE: ${{ steps.date.outputs.date }}
+          SIMULATION: ${{ steps.date.outputs.test }}
+        run: |
+          python3 ../calendrier/.github/saint-vincent-2027/site.py preparer "$RELEASE_DATE"
+          npm ci --no-audit --no-fund --ignore-scripts
+          if [[ "$SIMULATION" == true ]]; then
+            clock="$RUNNER_TEMP/saint-vincent-test-clock.cjs"
+            cat > "$clock" <<'CLOCK'
+          require("node:test").mock.timers.enable({
+            apis: ["Date"],
+            now: Date.parse(process.env.RELEASE_DATE + "T12:00:00Z"),
+          });
+          CLOCK
+            NODE_OPTIONS="--require=$clock" npm run build
+          else
+            npm run build
+          fi
+          python3 .agents/skills/seo-evidence-audit/scripts/scan_static_seo.py .
+          python3 .agents/skills/a11y-premium-ecommerce/scripts/scan_static_a11y.py .
+          git diff --check HEAD
+          git status --short
+
+      - name: Envoyer les changements à Netlify via GitHub
+        id: publier
+        if: steps.date.outputs.date != '' && steps.date.outputs.test != 'true'
+        working-directory: production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- _redirects cadeaux.html journal.html saint-vincent-vignerons-cote-des-bar.html sitemap.xml
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Journal et Cadeaux : mise à jour Saint-Vincent"
+            authorization=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+            echo "::add-mask::$authorization"
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $authorization" \
+              git push origin "HEAD:refs/heads/$PRODUCTION_BRANCH"
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Vérifier le déploiement public Netlify
+        if: steps.publier.outputs.commit != ''
+        working-directory: production
+        env:
+          RELEASE_COMMIT: ${{ steps.publier.outputs.commit }}
+        run: python3 ../calendrier/.github/saint-vincent-2027/site.py verifier "$RELEASE_COMMIT"
